@@ -1,0 +1,237 @@
+# SET 1
+
+public class Loan_ele {
+    public static void main(String[] args) {
+        String[] ids = {"A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"};
+        String[] names = {"Ravi", "Meena", "Arun", "Kavya", "Suresh", "Priya", "Karthik", "Divya", "Vikram", "Sneha"};
+        int[] ages = {30, -5, 28, 35, 40, 27, 45, 24, 36, 29};
+        double[] incomes = {50000, 40000, 0, 60000, 80000, 40000, 90000, 50000, 100000, 60000};
+        double[] oldEmi = {5000, 0, 0, 5000, 10000, 10000, 10000, 2000, 15000, 5000};
+        double[] newEmi = {10000, 8000, 5000, 10000, 20000, 15000, 10000, 8000, 15000, 5000};
+        int[] scores = {800, 720, 740, 950, 740, 760, 710, 640, 790, 550};
+        String[] jobs = {"SALARIED", "SALARIED", "SELF", "SALARIED", "SELF",
+                         "SALARIED", "SALARIED", "SALARIED", "SALARIED", "UNEMPLOYED"};
+        int[] loans = {1, 0, 0, 1, 2, 1, 4, 0, 1, 0};
+
+        int limit = 3;
+        int approved = 0;
+
+        for (int i = 0; i < ids.length; i++) {
+            
+            if (ages[i] <= 0) {
+                System.out.println(ids[i] + " " + names[i] + " INVALID: Negative age");
+                continue;
+            }
+            if (incomes[i] <= 0) {
+                System.out.println(ids[i] + " " + names[i] + " INVALID: Zero income");
+                continue;
+            }
+            if (scores[i] < 300 || scores[i] > 900) {
+                System.out.println(ids[i] + " " + names[i] + " INVALID: Score out of range");
+                continue;
+            }
+
+            String band;
+            if (scores[i] >= 780) {
+                band = "EXCELLENT";
+            } else if (scores[i] >= 700) {
+                band = "GOOD";
+            } else if (scores[i] >= 600) {
+                band = "FAIR";
+            } else {
+                band = "POOR";
+            }
+
+            String rate = "None";
+            String product = "None";
+            switch (band) {
+                case "EXCELLENT":
+                    rate = "8.5%";
+                    product = "Prime Loan";
+                    break;
+                case "GOOD":
+                    rate = "10.5%";
+                    product = "Standard Loan";
+                    break;
+                case "FAIR":
+                    rate = "13%";
+                    product = "Starter Loan";
+                    break;
+                default:
+                    rate = "None";
+                    product = "None";
+                    break;
+            }
+
+            double emiPercent = (oldEmi[i] + newEmi[i]) / incomes[i] * 100;
+            String result = "";
+            String reason = "";
+
+            // Eligibility rules using if-else and nested if
+            if (ages[i] < 21 || ages[i] > 60) {
+                result = "REJECTED";
+                reason = "Age not in 21-60";
+            } else if (band.equals("POOR")) {
+                result = "REJECTED";
+                reason = "Low score";
+            } else if (jobs[i].equals("UNEMPLOYED")) {
+                result = "REJECTED";
+                reason = "Unemployed";
+            } else {
+                double maxEmi = 45;
+                if (jobs[i].equals("SALARIED")) {
+                    maxEmi = 50;
+                }
+
+                if (loans[i] > 3) {
+                    result = "REJECTED";
+                    reason = "Too many loans";
+                } else if (emiPercent > maxEmi) {
+                    result = "REJECTED";
+                    reason = "EMI too high";
+                } else {
+                    if (band.equals("FAIR")) {
+                        result = "REVIEW";
+                        reason = "Fair score";
+                    } else {
+                        result = "APPROVED";
+                        reason = "Passed all rules";
+                        approved++;
+                    }
+                }
+            }
+
+            System.out.println(ids[i] + " " + names[i] + " " + band + " "
+                    + emiPercent + "% " + rate + " " + product + " " + result + " (" + reason + ")");
+
+            if (approved == limit) {
+                System.out.println("Daily limit reached. Stopping.");
+                break;
+            }
+        }
+    }
+}
+
+
+# SET 2
+
+
+import java.util.Scanner;
+
+public class Calc {
+    public static void main(String[] args) {
+       
+        System.out.println("Boundary Tests:");
+        int[] tests = {100, 101, 200, 201, 400, 401};
+        for (int i = 0; i < tests.length; i++) {
+            double bill = getBill(tests[i], "DOMESTIC", false, false);
+            System.out.println(tests[i] + " units = " + bill);
+        }
+
+        
+        System.out.println("\n12-Month Statement:");
+        int[] monthly = {90, 100, 150, 220, 420, 450, 300, 200, 180, 250, 120, 80};
+        for (int i = 0; i < 12; i++) {
+            double bill = getBill(monthly[i], "DOMESTIC", false, true);
+            System.out.println("Month " + (i + 1) + ": " + monthly[i] + " units = " + bill);
+        }
+
+        
+        System.out.println("\nCasting Examples:");
+
+       
+        int a = 5;
+        int b = 2;
+        double wrongDiv = a / b;          // 2.0
+        double rightDiv = (double) a / b; // 2.5
+        System.out.println("Int division: " + wrongDiv + " vs " + rightDiv);
+
+        
+        int x = 2000000000;
+        int y = 2000000000;
+        int wrongSum = x + y;        
+        long rightSum = (long) x + y; 
+        System.out.println("Overflow: " + wrongSum + " vs " + rightSum);
+
+        
+        double value = 347.9;
+        int wrongInt = (int) value;             // 347
+        int rightInt = (int) Math.round(value); // 348
+        System.out.println("double to int: " + wrongInt + " vs " + rightInt);
+
+        
+        System.out.println("\nMeter Entry (enter 0 to stop):");
+        Scanner sc = new Scanner(System.in);
+        int units;
+
+        do {
+            System.out.print("Units: ");
+            units = sc.nextInt();
+
+            if (units < 0) {
+                System.out.println("Units cannot be negative.");
+            } else if (units > 0) {
+                System.out.print("Category (DOMESTIC/COMMERCIAL/INDUSTRIAL): ");
+                String type = sc.next();
+                System.out.print("Late (true/false): ");
+                boolean late = sc.nextBoolean();
+                System.out.print("Online (true/false): ");
+                boolean online = sc.nextBoolean();
+
+                System.out.println("Bill = " + getBill(units, type, late, online));
+            }
+        } while (units != 0);
+
+        sc.close();
+        System.out.println("Done.");
+    }
+
+    static double getBill(int units, String type, boolean late, boolean online) {
+        if (units < 0) {
+            return 0;
+        }
+
+        // Four slabs: 0-100 (3), 101-200 (5), 201-400 (7.5), above 400 (10)
+        double energy;
+        if (units <= 100) {
+            energy = units * 3.0;
+        } else if (units <= 200) {
+            energy = 100 * 3.0 + (units - 100) * 5.0;
+        } else if (units <= 400) {
+            energy = 100 * 3.0 + 100 * 5.0 + (units - 200) * 7.5;
+        } else {
+            energy = 100 * 3.0 + 100 * 5.0 + 200 * 7.5 + (units - 400) * 10.0;
+        }
+
+        
+        double fixed;
+        switch (type.toUpperCase()) {
+            case "DOMESTIC":
+                fixed = 50.0;
+                break;
+            case "COMMERCIAL":
+                fixed = 150.0;
+                break;
+            case "INDUSTRIAL":
+                fixed = 500.0;
+                break;
+            default:
+                fixed = 50.0;
+                break;
+        }
+
+        double sub = energy + fixed;
+        double lateFlag = 0;
+        double onlineFlag = 0;
+
+        if (late) {
+            lateFlag = 1;
+        }
+        if (online) {
+            onlineFlag = 1;
+        }
+
+        
+        return sub + lateFlag * sub * 0.05 - onlineFlag * sub * 0.02;
+    }
+}
